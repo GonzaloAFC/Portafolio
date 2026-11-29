@@ -1,7 +1,6 @@
 /* =========================================================
    CONTENIDO DEL PORTAFOLIO
-   Edita estos arreglos para agregar o cambiar proyectos,
-   trayectoria y habilidades. El HTML se genera solo.
+   Datos de cada sección; el HTML se genera a partir de estos arreglos.
    ========================================================= */
 
 const PROYECTOS = [
@@ -18,11 +17,9 @@ const PROYECTOS = [
       "Base de datos MySQL con migración a Supabase (PostgreSQL)",
     ],
     tags: ["Java", "NetBeans", "MySQL", "Supabase", "NFC"],
-    // Logo junto al título. Si el archivo no existe, se oculta solo.
+    // Logo junto al título; se elimina si el archivo no carga
     logo: "img/proyectos/faenmedical/logoFaenMedical.webp",
-    // La primera imagen es la portada de la tarjeta; todas se ven en la galería.
-    // Rutas relativas, en minúsculas y sin espacios (GitHub Pages distingue mayúsculas).
-    // Si una imagen no existe, se omite sola y la tarjeta muestra el nombre del proyecto.
+    // Galería: la primera imagen es la portada; las que no cargan se descartan
     imagenes: [
       { src: "img/proyectos/faenmedical/Login.webp", texto: "Inicio de sesión con tarjeta NFC" },
       { src: "img/proyectos/faenmedical/Inventario.webp", texto: "Control de insumos" },
@@ -46,7 +43,7 @@ const PROYECTOS = [
       "Sitio estático rápido y publicado en dominio propio",
     ],
     tags: ["HTML", "CSS", "JavaScript", "JSON", "Cloudflare"],
-    // Logo junto al título. Si el archivo no existe, se oculta solo.
+    // Logo junto al título; se elimina si el archivo no carga
     logo: "img/proyectos/ikigai/LogoSushiIkigai.webp",
     imagenes: [
       { src: "img/proyectos/ikigai/Inicio.webp", texto: "Portada del sitio" },
@@ -159,8 +156,7 @@ const PROCESO = [
   },
 ];
 
-// Número de WhatsApp con código de país, solo dígitos (ej.: "56912345678").
-// Si queda vacío, el botón no se muestra.
+// Número de WhatsApp (código de país + número) y mensaje inicial del chat
 const WHATSAPP = "56991641030";
 const WHATSAPP_MENSAJE =
   "Hola Gonzalo, vi tu portafolio y me interesan tus servicios. ¿Podemos conversar sobre un proyecto?";
