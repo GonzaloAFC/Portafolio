@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gonzalo | Desarrollador web y de software</title>
+  <meta name="description" content="Portafolio de Gonzalo, desarrollador web y de software en Iquique, Chile. Proyectos, experiencia y avances.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor con brillo (solo escritorio) -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navegación -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo">g<span>.</span>dev</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto" class="nav__cta">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <canvas id="heroCanvas" class="hero__canvas"></canvas>
+      <div class="hero__content">
+        <p class="hero__tag mono">// Iquique, Chile</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Hola, soy</span></span>
+          <span class="line"><span class="word accent">Gonzalo.</span></span>
+        </h1>
+        <p class="hero__subtitle">
+          Construyo <span class="typed mono" id="typed"></span><span class="caret">|</span>
+        </p>
+        <div class="hero__actions">
+          <a href="#proyectos" class="btn btn--primary magnetic">Ver proyectos</a>
+          <a href="#contacto" class="btn btn--ghost magnetic">Hablemos</a>
+        </div>
+      </div>
+      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="section__head reveal">
+          <span class="section__num mono">01</span>
+          <h2>Sobre mí</h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p>
+              Soy desarrollador web y de software, y estudiante en la
+              <strong>Universidad Arturo Prat</strong> en Iquique. Me gusta
+              llevar una idea desde cero hasta algo que la gente use todos los
+              días: desde una landing para un negocio local hasta una
+              aplicación de escritorio con base de datos para un centro médico.
+            </p>
+            <p>
+              Trabajo con HTML, CSS y JavaScript en la web, Java para
+              escritorio, y bases de datos MySQL y PostgreSQL. Además estoy
+              formándome en seguridad informática y pentesting, lo que me
+              ayuda a construir sistemas más sólidos.
+            </p>
+          </div>
+          <div class="about__stats">
+            <div class="stat reveal">
+              <span class="stat__num" data-count="2">0</span>
+              <span class="stat__label">Proyectos destacados</span>
+            </div>
+            <div class="stat reveal">
+              <span class="stat__num" data-count="8">0</span>
+              <span class="stat__label">Tecnologías en uso</span>
+            </div>
+            <div class="stat reveal">
+              <span class="stat__num" data-count="100" data-suffix="%">0</span>
+              <span class="stat__label">Hecho a medida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">02</span>
+          <h2>Proyectos</h2>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="escritorio">Escritorio</button>
+        </div>
+        <!-- Las tarjetas se generan desde el arreglo PROYECTOS en script.js -->
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- TRAYECTORIA -->
+    <section class="section" id="trayectoria">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">03</span>
+          <h2>Trayectoria y avances</h2>
+        </div>
+        <!-- Se genera desde el arreglo TRAYECTORIA en script.js -->
+        <div class="timeline" id="timeline">
+          <div class="timeline__line"><div class="timeline__fill" id="timelineFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">04</span>
+          <h2>Habilidades</h2>
+        </div>
+        <!-- Se genera desde el arreglo HABILIDADES en script.js -->
+        <div class="skills" id="skills"></div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track mono" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">05</span>
+          <h2>Contacto</h2>
+        </div>
+        <div class="contact__box reveal">
+          <p class="contact__lead">¿Tienes un proyecto en mente? Conversemos.</p>
+          <!-- Reemplaza el correo por el tuyo -->
+          <a href="mailto:tu-correo@ejemplo.com" class="contact__mail magnetic">tu-correo@ejemplo.com</a>
+          <div class="contact__links">
+            <!-- Reemplaza los enlaces por tus perfiles -->
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.gfuentes.dev" target="_blank" rel="noopener">gfuentes.dev</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer mono">
+    <p>&copy; <span id="year"></span> Gonzalo. Hecho con HTML, CSS y JS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
