@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gonzalo | Desarrollador web y de software</title>
+  <meta name="description" content="Portafolio de Gonzalo, desarrollador web y de software en Iquique, Chile. Proyectos, experiencia y avances.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0b10">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Instagram, etc.) -->
+  <link rel="canonical" href="https://www.gfuentes.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="gfuentes.dev">
+  <meta property="og:url" content="https://www.gfuentes.dev/">
+  <meta property="og:title" content="Gonzalo | Desarrollador web y de software">
+  <meta property="og:description" content="Desarrollador web y de software en Iquique, Chile. Sitios web a medida, mantención de páginas web, aplicaciones de escritorio y bases de datos.">
+  <meta property="og:image" content="https://www.gfuentes.dev/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gonzalo, desarrollador web y de software en Iquique">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gonzalo | Desarrollador web y de software">
+  <meta name="twitter:description" content="Desarrollador web y de software en Iquique, Chile. Sitios web a medida, mantención de páginas web, aplicaciones de escritorio y bases de datos.">
+  <meta name="twitter:image" content="https://www.gfuentes.dev/img/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor con brillo (solo escritorio) -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navegación -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo">gfuentes<span>.</span>dev</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto" class="nav__cta">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <canvas id="heroCanvas" class="hero__canvas"></canvas>
+      <div class="hero__content">
+        <p class="hero__tag mono">// Iquique, Chile</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Hola, soy</span></span>
+          <span class="line"><span class="word accent">Gonzalo Fuentes.</span></span>
+        </h1>
+        <p class="hero__subtitle">
+          Construyo <span class="typed mono" id="typed"></span><span class="caret">|</span>
+        </p>
+        <div class="hero__actions">
+          <a href="#proyectos" class="btn btn--primary magnetic">Ver proyectos</a>
+          <a href="#contacto" class="btn btn--ghost magnetic">Hablemos</a>
+        </div>
+      </div>
+      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="section__head reveal">
+          <span class="section__num mono">01</span>
+          <h2>Sobre mí</h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p>
+              Soy desarrollador web y de software, y estudiante en la
+              <strong>Universidad Santo Tomás</strong> en Iquique. Me gusta
+              llevar una idea desde cero hasta algo que la gente use todos los
+              días: desde una landing para un negocio local hasta una
+              aplicación de escritorio con base de datos.
+              También realizo mantención de páginas web:
+              actualizaciones de contenido, corrección de errores y mejoras de
+              rendimiento y seguridad.
+            </p>
+            <p>
+              Trabajo con HTML, CSS y JavaScript en la web, Java y C# para
+              escritorio con el patrón MVC, y bases de datos MySQL y PostgreSQL. Además,
+              me especializo en aplicaciones de escritorio y estoy formándome en seguridad informática y pentesting, lo que me
+              ayuda a construir sistemas más sólidos.
+            </p>
+          </div>
+          <div class="about__stats">
+            <div class="stat reveal">
+              <span class="stat__num" data-count="2">0</span>
+              <span class="stat__label">Proyectos destacados</span>
+            </div>
+            <div class="stat reveal">
+              <span class="stat__num" id="statTecnologias" data-count="0">0</span>
+              <span class="stat__label">Tecnologías en uso</span>
+            </div>
+            <div class="stat reveal">
+              <span class="stat__num" data-count="100" data-suffix="%">0</span>
+              <span class="stat__label">Hecho a medida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">02</span>
+          <h2>Servicios</h2>
+        </div>
+        <!-- Se genera desde el arreglo SERVICIOS en script.js -->
+        <div class="services" id="services"></div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">03</span>
+          <h2>Proyectos</h2>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="escritorio">Escritorio</button>
+        </div>
+        <!-- Las tarjetas se generan desde el arreglo PROYECTOS en script.js -->
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- TRAYECTORIA -->
+    <section class="section" id="trayectoria">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">04</span>
+          <h2>Trayectoria y avances</h2>
+        </div>
+        <!-- Se genera desde el arreglo TRAYECTORIA en script.js -->
+        <div class="timeline" id="timeline">
+          <div class="timeline__line"><div class="timeline__fill" id="timelineFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">05</span>
+          <h2>Habilidades</h2>
+        </div>
+        <!-- Se genera desde el arreglo HABILIDADES en script.js -->
+        <div class="skills" id="skills"></div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track mono" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num mono">06</span>
+          <h2>Contacto</h2>
+        </div>
+        <div class="contact__box reveal">
+          <p class="contact__lead">¿Tienes un proyecto en mente? Conversemos.</p>
+          <a href="mailto:gonzalofuentes768@gmail.com" class="contact__mail magnetic">gonzalofuentes768@gmail.com</a>
+          <!-- El número se configura en la constante WHATSAPP de script.js -->
+          <div class="contact__actions">
+            <a id="whatsappBtn" class="btn-whatsapp magnetic" href="#" target="_blank" rel="noopener" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Escríbeme por WhatsApp
+            </a>
+          </div>
+          <div class="contact__links">
+            <a href="https://github.com/GonzaloAFC" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.instagram.com/chaloafc" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botón flotante de WhatsApp (usa la constante WHATSAPP de script.js) -->
+  <a id="whatsappFloat" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <!-- Visor de imágenes (lightbox) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galería de imágenes">
+    <button class="lightbox__close" id="lbClose" aria-label="Cerrar">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Anterior">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption class="lightbox__caption">
+        <span id="lbCaption"></span>
+        <span class="mono" id="lbCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Siguiente">&#8250;</button>
+    <div class="lightbox__thumbs" id="lbThumbs"></div>
+  </div>
+
+  <footer class="footer mono">
+    <p>&copy; <span id="year"></span> Gonzalo Fuentes Clavijo. Hecho con HTML, CSS y JS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
