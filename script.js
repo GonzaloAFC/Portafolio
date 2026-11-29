@@ -136,6 +136,29 @@ const SERVICIOS = [
   },
 ];
 
+const PROCESO = [
+  {
+    titulo: "Conversamos",
+    descripcion:
+      "Me cuentas qué necesitas, para quién es y qué quieres lograr. Te propongo una solución, un plazo y un presupuesto claros.",
+  },
+  {
+    titulo: "Diseño",
+    descripcion:
+      "Armo una propuesta visual de cómo se verá y funcionará. La revisamos juntos y la ajusto hasta que te guste.",
+  },
+  {
+    titulo: "Desarrollo",
+    descripcion:
+      "Construyo el sitio o la aplicación y te muestro avances, para que puedas probarlo y dar tu opinión antes del final.",
+  },
+  {
+    titulo: "Publicación y mantención",
+    descripcion:
+      "Lo dejo funcionando en tu dominio o en tu empresa, y sigo disponible para actualizaciones, correcciones y mejoras.",
+  },
+];
+
 // Número de WhatsApp con código de país, solo dígitos (ej.: "56912345678").
 // Si queda vacío, el botón no se muestra.
 const WHATSAPP = "56991641030";
@@ -246,6 +269,17 @@ function renderServicios() {
       <h3 class="service__title">${s.titulo}</h3>
       <p class="service__desc">${s.descripcion}</p>
     </article>`
+  ).join("");
+}
+
+function renderProceso() {
+  document.getElementById("process").innerHTML = PROCESO.map(
+    (p, i) => `
+    <li class="step reveal" style="transition-delay:${i * 0.12}s">
+      <span class="step__num mono">${String(i + 1).padStart(2, "0")}</span>
+      <h3 class="step__title">${p.titulo}</h3>
+      <p class="step__desc">${p.descripcion}</p>
+    </li>`
   ).join("");
 }
 
@@ -567,6 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProyectos();
   cargarGalerias();
   renderServicios();
+  renderProceso();
   configurarWhatsapp();
   renderTrayectoria();
   renderHabilidades();

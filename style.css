@@ -406,6 +406,41 @@ img { max-width: 100%; display: block; }
 .service__desc { color: var(--muted); font-size: .95rem; }
 
 /* =========================================
+   CÓMO TRABAJO
+   ========================================= */
+.process {
+  list-style: none; position: relative;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+/* Línea que une los pasos */
+.process::before {
+  content: ""; position: absolute; top: 1.4rem; left: 1.4rem; right: 1.4rem; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: .35;
+}
+.step { position: relative; }
+.step__num {
+  position: relative; display: inline-grid; place-items: center;
+  width: 2.8rem; height: 2.8rem; margin-bottom: 1.4rem;
+  border-radius: 50%; font-size: .95rem; color: var(--text);
+  background: var(--bg); border: 2px solid var(--accent);
+  box-shadow: 0 0 0 6px var(--bg);
+  transition: background .3s, border-color .3s;
+}
+.step:hover .step__num { background: var(--accent); }
+.step__title { font-size: 1.15rem; margin-bottom: .5rem; }
+.step__desc { color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 860px) {
+  .process { grid-template-columns: 1fr; gap: 2rem; padding-left: 4rem; }
+  .process::before {
+    top: 0; bottom: 0; left: 1.4rem; right: auto; width: 2px; height: auto;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .step__num { position: absolute; left: -4rem; top: -.4rem; margin: 0; }
+}
+
+/* =========================================
    CONTACTO
    ========================================= */
 .contact__box {
