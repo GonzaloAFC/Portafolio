@@ -10,7 +10,7 @@ const PROYECTOS = [
     tipo: "Aplicación de escritorio",
     categoria: "escritorio",
     descripcion:
-      "Sistema de gestión para FaenMedical, centro médico ocupacional en Iquique. Administra usuarios, sucursales e insumos con historial completo.",
+      "Sistema de gestión para FaenMedical en Iquique. Administra usuarios, sucursales e insumos con historial completo.",
     puntos: [
       "Inicio de sesión con tarjetas NFC (lector ACR1252U)",
       "Gestión de usuarios con confirmación por clave o tarjeta",
@@ -86,9 +86,9 @@ const HABILIDADES = [
     items: ["HTML", "CSS", "JavaScript", "JSON"],
   },
   {
-    grupo: "Backend y escritorio",
-    descripcion: "Conocimientos en aplicaciones y bases de datos.",
-    items: ["Java", "NetBeans", "MySQL", "PostgreSQL", "Supabase"],
+    grupo: "Backend, escritorio y móvil",
+    descripcion: "Conocimientos en servidores, aplicaciones y bases de datos.",
+    items: ["Node.js", "WebSocket", "Java", "NetBeans", "Android Studio", "MySQL", "PostgreSQL", "Supabase"],
   },
   {
     grupo: "Infraestructura y seguridad",
@@ -211,6 +211,13 @@ function renderHabilidades() {
   const nombres = HABILIDADES.flatMap((g) => g.items);
   const html = nombres.map((n) => `<span>${n}</span><span>/</span>`).join("");
   document.getElementById("marquee").innerHTML = html + html;
+}
+
+// Cifras de "Sobre mí" calculadas desde los arreglos de contenido
+function renderEstadisticas() {
+  const tecnologias = new Set(HABILIDADES.flatMap((g) => g.items));
+  document.getElementById("statProyectos").dataset.count = PROYECTOS.length;
+  document.getElementById("statTecnologias").dataset.count = tecnologias.size;
 }
 
 /* =========================================================
@@ -549,6 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
   cargarGalerias();
   renderTrayectoria();
   renderHabilidades();
+  renderEstadisticas();
   navegacion();
   filtros();
   revelar();
