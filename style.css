@@ -78,8 +78,65 @@ img { max-width: 100%; display: block; }
   backdrop-filter: blur(14px);
   border-color: var(--border);
 }
-.nav__logo { font-family: var(--mono); font-weight: 600; font-size: 1.2rem; }
-.nav__logo span { color: var(--accent-2); }
+/* ---------- Logo gfuentes.dev ---------- */
+.logo {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-family: var(--mono); font-weight: 600; font-size: 1.08rem;
+  position: relative; z-index: 110;
+}
+/* Monograma con borde degradado que gira */
+.logo__mark {
+  position: relative; display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 11px;
+  font-size: 1.25rem; font-weight: 700; color: var(--text);
+  background: var(--bg-2);
+  isolation: isolate; overflow: hidden;
+  transition: transform .5s var(--ease);
+}
+.logo__mark::before {
+  content: ""; position: absolute; inset: -50%; z-index: -2;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent 40%, var(--accent));
+  animation: logoSpin 4s linear infinite;
+}
+.logo__mark::after {
+  content: ""; position: absolute; inset: 2px; z-index: -1;
+  border-radius: 9px; background: var(--bg-2);
+}
+.logo:hover .logo__mark { transform: rotate(-8deg) scale(1.06); }
+
+.logo__text { display: inline-flex; align-items: baseline; letter-spacing: -.01em; }
+.logo__name { color: var(--text); }
+.logo__dot {
+  color: var(--accent-2);
+  display: inline-block;
+  text-shadow: 0 0 10px rgba(34, 211, 238, .9);
+  animation: logoPulse 2.4s ease-in-out infinite;
+}
+.logo__tld {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: logoShine 4s linear infinite;
+}
+/* Corchetes de código que se abren al pasar el mouse */
+.logo__bracket {
+  color: var(--muted); opacity: 0;
+  max-width: 0; overflow: hidden; display: inline-block;
+  transition: max-width .45s var(--ease), opacity .35s, margin .45s var(--ease);
+}
+.logo:hover .logo__bracket { max-width: 2.2em; opacity: 1; }
+.logo:hover .logo__bracket:first-child { margin-right: .15em; }
+.logo:hover .logo__bracket:last-child { margin-left: .15em; }
+
+@keyframes logoSpin { to { transform: rotate(360deg); } }
+@keyframes logoShine { to { background-position: -200% 0; } }
+@keyframes logoPulse {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: .55; transform: translateY(-2px); }
+}
+@media (max-width: 420px) {
+  .logo__text { font-size: .95rem; }
+}
 
 .nav__links { display: flex; gap: 2rem; align-items: center; }
 .nav__links a {
@@ -303,8 +360,7 @@ img { max-width: 100%; display: block; }
 
 .project__body { padding: 1.8rem; position: relative; }
 .project__type { font-family: var(--mono); font-size: .8rem; color: var(--accent-2); }
-.project__title { font-size: 1.6rem; display: flex; align-items: center; gap: .6rem; margin: .4rem 0 .8rem; }
-.project__logo { height: 2rem; width: auto; max-width: 6rem; object-fit: contain; flex-shrink: 0; }
+.project__title { font-size: 1.6rem; margin: .4rem 0 .8rem; }
 .project__desc { color: var(--muted); margin-bottom: 1.2rem; }
 .project__points { list-style: none; margin-bottom: 1.4rem; }
 .project__points li {
@@ -388,59 +444,6 @@ img { max-width: 100%; display: block; }
 .marquee__track span:nth-child(odd) { color: var(--text); }
 
 /* =========================================
-   SERVICIOS
-   ========================================= */
-.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
-.service {
-  padding: 1.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2);
-  transition: border-color .4s, transform .4s var(--ease);
-}
-.service:hover { border-color: rgba(124, 92, 255, .5); transform: translateY(-4px); }
-.service__icon {
-  display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: 1.2rem;
-  border-radius: 12px; font-size: 1.1rem; color: var(--accent-2);
-  background: rgba(124, 92, 255, .12); border: 1px solid rgba(124, 92, 255, .3);
-}
-.service__icon svg { width: 1.4rem; height: 1.4rem; }
-.service__title { font-size: 1.15rem; margin-bottom: .5rem; }
-.service__desc { color: var(--muted); font-size: .95rem; }
-
-/* =========================================
-   CÓMO TRABAJO
-   ========================================= */
-.process {
-  list-style: none; position: relative;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
-}
-/* Línea que une los pasos */
-.process::before {
-  content: ""; position: absolute; top: 1.4rem; left: 1.4rem; right: 1.4rem; height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: .35;
-}
-.step { position: relative; }
-.step__num {
-  position: relative; display: inline-grid; place-items: center;
-  width: 2.8rem; height: 2.8rem; margin-bottom: 1.4rem;
-  border-radius: 50%; font-size: .95rem; color: var(--text);
-  background: var(--bg); border: 2px solid var(--accent);
-  box-shadow: 0 0 0 6px var(--bg);
-  transition: background .3s, border-color .3s;
-}
-.step:hover .step__num { background: var(--accent); }
-.step__title { font-size: 1.15rem; margin-bottom: .5rem; }
-.step__desc { color: var(--muted); font-size: .95rem; }
-
-@media (max-width: 860px) {
-  .process { grid-template-columns: 1fr; gap: 2rem; padding-left: 4rem; }
-  .process::before {
-    top: 0; bottom: 0; left: 1.4rem; right: auto; width: 2px; height: auto;
-    background: linear-gradient(180deg, var(--accent), var(--accent-2));
-  }
-  .step__num { position: absolute; left: -4rem; top: -.4rem; margin: 0; }
-}
-
-/* =========================================
    CONTACTO
    ========================================= */
 .contact__box {
@@ -457,37 +460,9 @@ img { max-width: 100%; display: block; }
   background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
   transition: transform .3s var(--ease);
 }
-.contact__actions { margin-top: 2rem; }
-.btn-whatsapp {
-  display: inline-flex; align-items: center; gap: .6rem;
-  padding: .9rem 1.6rem; border-radius: 999px;
-  background: #25d366; color: #06290f; font-weight: 600;
-  transition: transform .3s var(--ease), box-shadow .3s;
-}
-.btn-whatsapp:hover { box-shadow: 0 8px 30px rgba(37, 211, 102, .35); }
-.btn-whatsapp svg { width: 1.3rem; height: 1.3rem; }
-.btn-whatsapp[hidden] { display: none; }
 .contact__links { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
 .contact__links a { color: var(--muted); font-family: var(--mono); transition: color .3s; }
 .contact__links a:hover { color: var(--accent-2); }
-
-/* =========================================
-   WHATSAPP FLOTANTE
-   ========================================= */
-.wa-float {
-  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90;
-  display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
-  border-radius: 50%; background: #25d366; color: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
-  opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none;
-  transition: opacity .35s var(--ease), transform .35s var(--ease), box-shadow .3s;
-}
-.wa-float[hidden] { display: none; }
-.wa-float.visible { opacity: 1; transform: none; pointer-events: auto; }
-.wa-float:hover { box-shadow: 0 10px 30px rgba(37, 211, 102, .45); transform: scale(1.06); }
-.wa-float svg { width: 1.8rem; height: 1.8rem; }
-body.sin-scroll .wa-float { opacity: 0; pointer-events: none; }
-@media (max-width: 640px) { .wa-float { right: 1rem; bottom: 1rem; width: 3.2rem; height: 3.2rem; } }
 
 /* =========================================
    VISOR DE IMÁGENES (LIGHTBOX)

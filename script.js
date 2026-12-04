@@ -1,6 +1,7 @@
 /* =========================================================
    CONTENIDO DEL PORTAFOLIO
-   Datos de cada sección; el HTML se genera a partir de estos arreglos.
+   Edita estos arreglos para agregar o cambiar proyectos,
+   trayectoria y habilidades. El HTML se genera solo.
    ========================================================= */
 
 const PROYECTOS = [
@@ -17,13 +18,13 @@ const PROYECTOS = [
       "Base de datos MySQL con migración a Supabase (PostgreSQL)",
     ],
     tags: ["Java", "NetBeans", "MySQL", "Supabase", "NFC"],
-    // Logo junto al título; se elimina si el archivo no carga
-    logo: "img/proyectos/faenmedical/logoFaenMedical.webp",
-    // Galería: la primera imagen es la portada; las que no cargan se descartan
+    // La primera imagen es la portada de la tarjeta; todas se ven en la galería.
+    // Rutas relativas, en minúsculas y sin espacios (GitHub Pages distingue mayúsculas).
+    // Si una imagen no existe, se omite sola y la tarjeta muestra el nombre del proyecto.
     imagenes: [
-      { src: "img/proyectos/faenmedical/Login.webp", texto: "Inicio de sesión con tarjeta NFC" },
-      { src: "img/proyectos/faenmedical/Inventario.webp", texto: "Control de insumos" },
-      { src: "img/proyectos/faenmedical/Requerimientos.webp", texto: "Gestion de requerimientos" },
+      { src: "img/proyectos/faenmedical/login.webp", texto: "Inicio de sesión con tarjeta NFC" },
+      { src: "img/proyectos/faenmedical/usuarios.webp", texto: "Gestión de usuarios" },
+      { src: "img/proyectos/faenmedical/insumos.webp", texto: "Control de insumos" },
     ],
     mock: "FaenMedical",
     color: "linear-gradient(135deg, #0f766e, #22d3ee)",
@@ -43,35 +44,19 @@ const PROYECTOS = [
       "Sitio estático rápido y publicado en dominio propio",
     ],
     tags: ["HTML", "CSS", "JavaScript", "JSON", "Cloudflare"],
-    // Logo junto al título; se elimina si el archivo no carga
-    logo: "img/proyectos/ikigai/LogoSushiIkigai.webp",
     imagenes: [
-      { src: "img/proyectos/ikigai/Inicio.webp", texto: "Portada del sitio" },
-      { src: "img/proyectos/ikigai/Carta.webp", texto: "Menú cargado desde JSON" },
-      { src: "img/proyectos/ikigai/Ubicacion.webp", texto: "Ubicación del local" },
+      { src: "img/proyectos/ikigai/inicio.webp", texto: "Portada del sitio" },
+      { src: "img/proyectos/ikigai/menu.webp", texto: "Menú cargado desde JSON" },
+      { src: "img/proyectos/ikigai/movil.webp", texto: "Versión móvil" },
     ],
     mock: "IKIGAI",
     color: "linear-gradient(135deg, #7c2d12, #f97316)",
-    enlace: "",
+    enlace: "https://www.gfuentes.dev",
     estado: "En producción",
   },
 ];
 
 const TRAYECTORIA = [
-  {
-    fecha: "Actualidad",
-    titulo: "Estudiante",
-    lugar: "Universidad Santo Tomás, Iquique",
-    descripcion:
-      "Formación en ingeniería de software, con cursos de seguridad informática y pentesting.",
-  },
-  {
-    fecha: "2026",
-    titulo: "Landing page IKIGAI Sushi",
-    lugar: "Proyecto freelance, Iquique",
-    descripcion:
-      "Diseño, desarrollo y publicación del sitio web del local, con contenido dinámico en JSON y analítica con Cloudflare.",
-  },
   {
     fecha: "2026",
     titulo: "Desarrollo de FaenMedical",
@@ -81,10 +66,17 @@ const TRAYECTORIA = [
   },
   {
     fecha: "2026",
-    titulo: "Mantenimiento de web FaenMedical",
-    lugar: "FaenMedical, Iquique",
+    titulo: "Landing page IKIGAI Sushi",
+    lugar: "Proyecto freelance, Iquique",
     descripcion:
-      "Mantención del sitio web del centro médico: actualizaciones de contenido, corrección de errores y mejoras de rendimiento y seguridad.",
+      "Diseño, desarrollo y publicación del sitio web del local, con contenido dinámico en JSON y analítica con Cloudflare.",
+  },
+  {
+    fecha: "Actualidad",
+    titulo: "Estudiante",
+    lugar: "Universidad Santo Tomás, Iquique",
+    descripcion:
+      "Formación en ingeniería de software, con cursos de seguridad informática y pentesting.",
   },
 ];
 
@@ -97,7 +89,7 @@ const HABILIDADES = [
   {
     grupo: "Backend y escritorio",
     descripcion: "Conocimientos en aplicaciones y bases de datos.",
-    items: ["Node.js", "WebSocket", "Java", "C#", "MVC", "NetBeans", "MySQL", "PostgreSQL", "Supabase"],
+    items: ["Java", "NetBeans", "MySQL", "PostgreSQL", "Supabase"],
   },
   {
     grupo: "Infraestructura y seguridad",
@@ -105,61 +97,6 @@ const HABILIDADES = [
     items: ["Cloudflare", "GitHub", "Linux", "Pentesting"],
   },
 ];
-
-const SERVICIOS = [
-  {
-    icono: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19"/><path d="M9.5 12.5 7.5 14.5l2 2M14.5 12.5l2 2-2 2"/></svg>`,
-    titulo: "Sitios web a medida",
-    descripcion:
-      "Landing pages y sitios para negocios, rápidos, adaptados a celular y publicados en tu propio dominio.",
-  },
-  {
-    icono: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg>`,
-    titulo: "Mantención de páginas web",
-    descripcion:
-      "Actualización de contenido, corrección de errores y mejoras de rendimiento y seguridad para que tu sitio siga funcionando bien.",
-  },
-  {
-    icono: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><path d="M6 7.5h5M6 10.5h8M6 13h3"/></svg>`,
-    titulo: "Aplicaciones de escritorio",
-    descripcion:
-      "Sistemas de gestión en Java y C# con arquitectura MVC, para administrar usuarios, inventario o procesos internos de tu empresa.",
-  },
-  {
-    icono: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>`,
-    titulo: "Bases de datos",
-    descripcion:
-      "Diseño, configuración y migración de bases de datos MySQL y PostgreSQL, incluida la nube con Supabase.",
-  },
-];
-
-const PROCESO = [
-  {
-    titulo: "Conversamos",
-    descripcion:
-      "Me cuentas qué necesitas, para quién es y qué quieres lograr. Te propongo una solución, un plazo y un presupuesto claros.",
-  },
-  {
-    titulo: "Diseño",
-    descripcion:
-      "Armo una propuesta visual de cómo se verá y funcionará. La revisamos juntos y la ajusto hasta que te guste.",
-  },
-  {
-    titulo: "Desarrollo",
-    descripcion:
-      "Construyo el sitio o la aplicación y te muestro avances, para que puedas probarlo y dar tu opinión antes del final.",
-  },
-  {
-    titulo: "Publicación y mantención",
-    descripcion:
-      "Lo dejo funcionando en tu dominio o en tu empresa, y sigo disponible para actualizaciones, correcciones y mejoras.",
-  },
-];
-
-// Número de WhatsApp (código de país + número) y mensaje inicial del chat
-const WHATSAPP = "56991641030";
-const WHATSAPP_MENSAJE =
-  "Hola Gonzalo, vi tu portafolio y me interesan tus servicios. ¿Podemos conversar sobre un proyecto?";
 
 const FRASES_HERO = [
   "sitios web a medida.",
@@ -230,7 +167,7 @@ function renderProyectos() {
         <div class="project__visual" style="background:${p.color}">${visual}</div>
         <div class="project__body">
           <span class="project__type">${p.tipo}</span>
-          <h3 class="project__title">${p.logo ? `<img class="project__logo" src="${p.logo}" alt="Logo de ${p.titulo}" onerror="this.remove()">` : ""}${p.titulo}</h3>
+          <h3 class="project__title">${p.titulo}</h3>
           <p class="project__desc">${p.descripcion}</p>
           <ul class="project__points">${p.puntos.map((x) => `<li>${x}</li>`).join("")}</ul>
           <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
@@ -257,47 +194,6 @@ function renderTrayectoria() {
   );
 }
 
-function renderServicios() {
-  document.getElementById("services").innerHTML = SERVICIOS.map(
-    (s, i) => `
-    <article class="service reveal" style="transition-delay:${i * 0.1}s">
-      <span class="service__icon mono" aria-hidden="true">${s.icono}</span>
-      <h3 class="service__title">${s.titulo}</h3>
-      <p class="service__desc">${s.descripcion}</p>
-    </article>`
-  ).join("");
-}
-
-function renderProceso() {
-  document.getElementById("process").innerHTML = PROCESO.map(
-    (p, i) => `
-    <li class="step reveal" style="transition-delay:${i * 0.12}s">
-      <span class="step__num mono">${String(i + 1).padStart(2, "0")}</span>
-      <h3 class="step__title">${p.titulo}</h3>
-      <p class="step__desc">${p.descripcion}</p>
-    </li>`
-  ).join("");
-}
-
-function configurarWhatsapp() {
-  if (!WHATSAPP) return;
-  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`;
-  const btn = document.getElementById("whatsappBtn");
-  const flotante = document.getElementById("whatsappFloat");
-  [btn, flotante].forEach((el) => { if (el) { el.href = url; el.hidden = false; } });
-  if (!flotante) return;
-
-  // El flotante aparece después del inicio y se esconde en Contacto (ahí ya está el botón grande)
-  const contacto = document.getElementById("contacto");
-  let enContacto = false;
-  const actualizar = () =>
-    flotante.classList.toggle("visible", window.scrollY > innerHeight * 0.6 && !enContacto);
-  new IntersectionObserver(([e]) => { enContacto = e.isIntersecting; actualizar(); }, { threshold: 0.2 })
-    .observe(contacto);
-  window.addEventListener("scroll", actualizar, { passive: true });
-  actualizar();
-}
-
 function renderHabilidades() {
   document.getElementById("skills").innerHTML = HABILIDADES.map(
     (g, i) => `
@@ -314,10 +210,6 @@ function renderHabilidades() {
 
   // Cinta animada con todas las tecnologías (duplicada para que el bucle sea continuo)
   const nombres = HABILIDADES.flatMap((g) => g.items);
-
-  // Contador "Tecnologías en uso": se calcula solo desde HABILIDADES (sin repetidas)
-  const stat = document.getElementById("statTecnologias");
-  if (stat) stat.dataset.count = new Set(nombres).size;
   const html = nombres.map((n) => `<span>${n}</span><span>/</span>`).join("");
   document.getElementById("marquee").innerHTML = html + html;
 }
@@ -596,9 +488,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
   renderProyectos();
   cargarGalerias();
-  renderServicios();
-  renderProceso();
-  configurarWhatsapp();
   renderTrayectoria();
   renderHabilidades();
   navegacion();
