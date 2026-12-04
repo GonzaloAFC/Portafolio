@@ -102,6 +102,7 @@ img { max-width: 100%; display: block; }
   content: ""; position: absolute; inset: 2px; z-index: -1;
   border-radius: 9px; background: var(--bg-2);
 }
+.logo__mark svg { width: 24px; height: 24px; display: block; }
 .logo:hover .logo__mark { transform: rotate(-8deg) scale(1.06); }
 
 .logo__text { display: inline-flex; align-items: baseline; letter-spacing: -.01em; }
