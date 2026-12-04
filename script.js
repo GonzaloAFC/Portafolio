@@ -51,7 +51,7 @@ const PROYECTOS = [
     ],
     mock: "IKIGAI",
     color: "linear-gradient(135deg, #7c2d12, #f97316)",
-    enlace: "https://www.gfuentes.dev",
+    enlace: "", // Pon aquí la dirección donde quede publicada la página de IKIGAI
     estado: "En producción",
   },
 ];

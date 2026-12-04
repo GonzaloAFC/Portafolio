@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://TU-USUARIO.github.io/sitemap.xml
+Sitemap: https://gfuentes.dev/sitemap.xml
