@@ -416,6 +416,62 @@ function navegacion() {
 }
 
 /* =========================================================
+   FORMULARIO DE CONTACTO
+   Valida los campos y envía el mensaje a FormSubmit sin salir de la página.
+   ========================================================= */
+function formulario() {
+  const form = document.getElementById("contactForm");
+  const estado = document.getElementById("formStatus");
+  const boton = form.querySelector(".form__submit");
+  const respaldo = 'Escríbeme a <a href="mailto:gonzalofuentes768@gmail.com">gonzalofuentes768@gmail.com</a>.';
+
+  function mostrar(texto, tipo) {
+    estado.className = "form__status" + (tipo ? " " + tipo : "");
+    estado.innerHTML = texto;
+  }
+
+  form.querySelectorAll("input, textarea").forEach((campo) =>
+    campo.addEventListener("input", () => campo.closest(".form__field")?.classList.remove("invalido"))
+  );
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const campos = [...form.querySelectorAll(".form__field input, .form__field textarea")];
+    const invalidos = campos.filter((c) => !c.value.trim() || !c.checkValidity());
+    campos.forEach((c) => c.closest(".form__field").classList.toggle("invalido", invalidos.includes(c)));
+    if (invalidos.length) {
+      mostrar("Revisa los campos marcados: todos son obligatorios y el correo debe ser válido.", "error");
+      invalidos[0].focus();
+      return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = "Enviando…";
+    mostrar("");
+
+    try {
+      const datos = Object.fromEntries(new FormData(form));
+      const resp = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(datos),
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || resp.status);
+
+      form.reset();
+      mostrar("¡Gracias! Tu mensaje fue enviado. Te responderé pronto.", "ok");
+    } catch (err) {
+      mostrar("No se pudo enviar el mensaje. " + respaldo, "error");
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Enviar mensaje";
+    }
+  });
+}
+
+/* =========================================================
    VISOR DE IMÁGENES
    Flechas del teclado, Esc para cerrar y deslizar en celular.
    ========================================================= */
@@ -498,6 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
   revelar();
   tarjetas3D();
   magneticos();
+  formulario();
   particulas();
   typing();
 });

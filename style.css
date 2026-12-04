@@ -189,13 +189,13 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(transparent, var(--bg));
   pointer-events: none;
 }
-.hero__content { position: relative; z-index: 2; max-width: 900px; }
+.hero__content { position: relative; z-index: 2; max-width: 1100px; }
 .hero__tag {
   color: var(--accent-2); font-size: .95rem; margin-bottom: 1.2rem;
   opacity: 0; animation: fadeUp .8s var(--ease) .2s forwards;
 }
 .hero__title {
-  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-size: clamp(2.8rem, 8.5vw, 6.5rem);
   line-height: 1; font-weight: 700; letter-spacing: -.03em;
 }
 .hero__title .line { display: block; overflow: hidden; }
@@ -448,22 +448,58 @@ img { max-width: 100%; display: block; }
    CONTACTO
    ========================================= */
 .contact__box {
-  text-align: center; padding: 5rem 2rem;
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: start;
+  padding: 3.5rem;
   border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5);
   background:
     radial-gradient(600px circle at 50% 0%, rgba(124, 92, 255, .18), transparent 60%),
     var(--bg-2);
 }
-.contact__lead { color: var(--muted); font-size: 1.2rem; margin-bottom: 1.2rem; }
-.contact__mail {
-  display: inline-block;
-  font-size: clamp(1.6rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -.02em;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  transition: transform .3s var(--ease);
+.contact__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em;
+  margin-bottom: 1rem;
 }
-.contact__links { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
-.contact__links a { color: var(--muted); font-family: var(--mono); transition: color .3s; }
-.contact__links a:hover { color: var(--accent-2); }
+.contact__lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
+.contact__channels { list-style: none; display: grid; gap: .9rem; }
+.contact__channels li {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding-bottom: .9rem; border-bottom: 1px solid var(--border);
+}
+.contact__channels li:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact__channels .mono { font-size: .75rem; color: var(--accent-2); }
+.contact__channels a { overflow-wrap: anywhere; transition: color .3s; }
+.contact__channels a:hover { color: var(--accent-2); }
+
+/* Formulario */
+.form { display: grid; gap: 1.1rem; }
+.form__field { display: grid; gap: .4rem; }
+.form__field label { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.form__field input,
+.form__field textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: .85rem 1rem;
+  transition: border-color .3s, box-shadow .3s;
+}
+.form__field textarea { resize: vertical; min-height: 140px; }
+.form__field input::placeholder,
+.form__field textarea::placeholder { color: #565b70; }
+.form__field input:focus,
+.form__field textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, .18);
+}
+.form__field.invalido input,
+.form__field.invalido textarea { border-color: #f87171; }
+.form__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form__submit {
+  justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 500;
+}
+.form__submit:disabled { opacity: .6; cursor: wait; }
+.form__status { min-height: 1.5em; font-size: .95rem; color: var(--muted); }
+.form__status.ok { color: #34d399; }
+.form__status.error { color: #f87171; }
+.form__status a { text-decoration: underline; }
 
 /* =========================================
    VISOR DE IMÁGENES (LIGHTBOX)
@@ -536,6 +572,38 @@ body.sin-scroll { overflow: hidden; }
   .lightbox__nav--next { right: .5rem; }
 }
 
+/* =========================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ========================================= */
+.wsp {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 150;
+  display: flex; align-items: center;
+  height: 56px; padding: 0 16px;
+  border-radius: 999px;
+  background: #25d366; color: #0a0b10;
+  font-weight: 700;
+  box-shadow: 0 12px 30px -8px rgba(37, 211, 102, .55);
+  opacity: 0; animation: fadeUp .8s var(--ease) 1.4s forwards;
+  transition: box-shadow .3s, transform .3s var(--ease);
+}
+.wsp svg { width: 24px; height: 24px; flex: 0 0 auto; }
+.wsp__label {
+  max-width: 0; overflow: hidden; white-space: nowrap;
+  transition: max-width .45s var(--ease), margin .45s var(--ease);
+}
+.wsp:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -8px rgba(37, 211, 102, .75); }
+.wsp:hover .wsp__label,
+.wsp:focus-visible .wsp__label { max-width: 7rem; margin-left: .6rem; }
+.wsp::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid #25d366; z-index: -1;
+  animation: wspPulse 2.4s ease-out 2.2s infinite;
+}
+@keyframes wspPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (max-width: 640px) {
+  .wsp { right: 1rem; bottom: 1rem; height: 52px; padding: 0 14px; }
+}
+
 .footer {
   text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: .85rem;
   border-top: 1px solid var(--border);
@@ -567,6 +635,8 @@ body.sin-scroll { overflow: hidden; }
   .about__grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .section { padding: 6rem 0; }
   .projects { grid-template-columns: 1fr; }
+  .contact__box { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.2rem 1.4rem; }
+  .form__submit { justify-self: stretch; text-align: center; }
 }
 
 /* Respeta a quien prefiere menos movimiento */
