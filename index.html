@@ -13,7 +13,10 @@
   <link rel="canonical" href="https://gfuentes.dev/">
 
   <!-- Icono de la pestaña -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, etc.) -->
   <meta property="og:type" content="website">
@@ -25,6 +28,7 @@
   <meta property="og:image" content="https://gfuentes.dev/img/og-portada.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gonzalo Fuentes, desarrollador web y de software">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Datos estructurados para Google -->
@@ -34,6 +38,7 @@
     "@type": "Person",
     "name": "Gonzalo Fuentes",
     "url": "https://gfuentes.dev/",
+    "sameAs": ["https://github.com/GonzaloAFC"],
     "email": "mailto:gonzalofuentes768@gmail.com",
     "jobTitle": "Desarrollador web y de software",
     "address": { "@type": "PostalAddress", "addressLocality": "Iquique", "addressCountry": "CL" },
@@ -63,7 +68,7 @@
         <span class="logo__bracket">&lt;</span><span class="logo__name">gfuentes</span><span class="logo__dot">.</span><span class="logo__tld">dev</span><span class="logo__bracket">/&gt;</span>
       </span>
     </a>
-    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span>
     </button>
     <nav class="nav__links" id="navLinks">
@@ -197,9 +202,7 @@
           <p class="contact__lead">¿Tienes un proyecto en mente? Conversemos.</p>
           <a href="mailto:gonzalofuentes768@gmail.com" class="contact__mail magnetic">gonzalofuentes768@gmail.com</a>
           <div class="contact__links">
-            <!-- Reemplaza los enlaces por tus perfiles -->
-            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/GonzaloAFC" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </div>

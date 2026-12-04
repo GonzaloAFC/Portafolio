@@ -19,12 +19,11 @@ const PROYECTOS = [
     ],
     tags: ["Java", "NetBeans", "MySQL", "Supabase", "NFC"],
     // La primera imagen es la portada de la tarjeta; todas se ven en la galería.
-    // Rutas relativas, en minúsculas y sin espacios (GitHub Pages distingue mayúsculas).
-    // Si una imagen no existe, se omite sola y la tarjeta muestra el nombre del proyecto.
+    // Las imágenes que no cargan se omiten y la tarjeta muestra el nombre del proyecto.
     imagenes: [
       { src: "img/proyectos/faenmedical/login.webp", texto: "Inicio de sesión con tarjeta NFC" },
-      { src: "img/proyectos/faenmedical/usuarios.webp", texto: "Gestión de usuarios" },
-      { src: "img/proyectos/faenmedical/insumos.webp", texto: "Control de insumos" },
+      { src: "img/proyectos/faenmedical/inventario.webp", texto: "Panel de inventario" },
+      { src: "img/proyectos/faenmedical/requerimientos.webp", texto: "Requerimientos de insumos" },
     ],
     mock: "FaenMedical",
     color: "linear-gradient(135deg, #0f766e, #22d3ee)",
@@ -46,12 +45,12 @@ const PROYECTOS = [
     tags: ["HTML", "CSS", "JavaScript", "JSON", "Cloudflare"],
     imagenes: [
       { src: "img/proyectos/ikigai/inicio.webp", texto: "Portada del sitio" },
-      { src: "img/proyectos/ikigai/menu.webp", texto: "Menú cargado desde JSON" },
-      { src: "img/proyectos/ikigai/movil.webp", texto: "Versión móvil" },
+      { src: "img/proyectos/ikigai/carta.webp", texto: "Carta cargada desde JSON" },
+      { src: "img/proyectos/ikigai/ubicacion.webp", texto: "Ubicación del local" },
     ],
     mock: "IKIGAI",
     color: "linear-gradient(135deg, #7c2d12, #f97316)",
-    enlace: "", // Pon aquí la dirección donde quede publicada la página de IKIGAI
+    enlace: "",
     estado: "En producción",
   },
 ];
@@ -267,7 +266,7 @@ function particulas() {
       // Empuje suave alejándose del mouse
       const dx = p.x - mouse.x, dy = p.y - mouse.y;
       const d = Math.hypot(dx, dy);
-      if (d < 120) { p.x += (dx / d) * 1.2; p.y += (dy / d) * 1.2; }
+      if (d > 0 && d < 120) { p.x += (dx / d) * 1.2; p.y += (dy / d) * 1.2; }
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -383,13 +382,17 @@ function navegacion() {
   const glow = document.getElementById("cursorGlow");
 
   toggle.addEventListener("click", () => {
-    toggle.classList.toggle("open");
-    links.classList.toggle("open");
+    const abierto = links.classList.toggle("open");
+    toggle.classList.toggle("open", abierto);
+    toggle.setAttribute("aria-expanded", abierto);
+    toggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
   });
   links.querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => {
       toggle.classList.remove("open");
       links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menú");
     })
   );
 
@@ -397,7 +400,7 @@ function navegacion() {
     const y = window.scrollY;
     nav.classList.toggle("scrolled", y > 40);
     const total = document.documentElement.scrollHeight - innerHeight;
-    barra.style.width = (y / total) * 100 + "%";
+    barra.style.width = (total > 0 ? (y / total) * 100 : 0) + "%";
 
     const r = timeline.getBoundingClientRect();
     const avance = Math.min(Math.max((innerHeight * 0.7 - r.top) / r.height, 0), 1);
